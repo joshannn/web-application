@@ -1,0 +1,59 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Formula 1| Sign In</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+    <header class="header">
+        <img src="/F1-Logo.png" alt="F1-Logo">
+    </header>
+
+    <main class="container">
+
+        
+        <div class="switch">
+        <a href="/signup.html">
+        <button type="button" class="register">Register</button>
+        </a>
+        <a href="/login.html">
+        <button type="button" class="sign_in">Sign In</button>
+        </a>
+        </div>
+
+
+        <h1 class="title">SIGN IN TO YOUR F1 ACCOUNT</h1>
+        <p class="subtitle">Enter your F1 account email and password below.</p>
+        <form action="" class="form">
+
+            <!-- email -->
+
+            <div class="email">
+                <label for="email" class="email-label">Email address*</label>
+                <input type="email" id="email" class="input-email" placeholder="name@example.com" required />
+            </div>
+
+
+            <!-- password -->
+
+
+            <div class="password">
+            <label for="password" class="password-label">Password*</label>
+            <div class="box">
+                <input type="password" id="password" class="input-password" placeholder="*********" required />
+                <button type="button" onclick="password.type = password.type === 'password' ? 'text' : 'password'">👁️</button>
+            </div>
+            </div>
+        
+        <!-- submit button -->
+        
+        <button type="submit" class="submit">Sign In</button>
+        <a href="#" class="forget">Forgetten password?</a>
+        <div class="divider"></div>
+        <p class="footer-text">Don't have account yet? <a href="/signup.html">Register with F1</a></p>
+        </form>
+    </main>
+    </body>
+    </html>

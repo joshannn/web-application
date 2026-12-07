@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up| F1</title>
+    <link rel="stylesheet" href="/signup.css">
+</head>
+<body>
+    <header class="header">
+    <img src="/F1-Logo.png" alt="F1-Logo">
+    </header>
+
+    <main class="container">
+
+        <div class="switch">
+        <a href="/signup.html">
+        <button type="button" class="register">Register</button>
+        </a>
+        <a href="/login.html">
+        <button type="button" class="sign_in">Sign In</button>
+        </a>
+        </div>
+
+    <h1 class="head">CREATE YOUR F1 ACCOUNT</h1>
+    <p class="subtitle">Complete your details below to get your insider access to the ultimate F1 experience..</p>
+    <form action="" class="form">
+
+    <!-- email -->
+
+    <div class="email">
+    <label for="email" class="email-label">Email address*</label>
+    <input type="email" id="email" class="input-email" placeholder="name@example.com" required />
+    </div>
+    
+    <!-- password -->
+
+
+    <div class="password">
+    <label for="password" class="password-label">Password*</label>
+    <div class="box">
+    <input type="password" id="password" class="input-password" placeholder="*********" required />
+    <button type="button" onclick="password.type = password.type === 'password' ? 'text' : 'password'">👁️</button>
+    </div>
+    <p class="password-instructions">
+    Password must contain
+    Uppercase
+    Lowercase
+    Number
+    8-30 characters
+    Any of !, @, #, %, ^, &, +, =, -
+    </p>
+    <hr>
+    </div>
+    <div class="title">
+    <label>Title</label>
+          <select>
+            <option>Select</option>
+            <option>Mr</option>
+            <option>Mrs</option>
+            <option>Ms</option>
+            
+          </select>
+    </div>
+    <div class="first-name">
+        <label>First Name*</label>
+        <input type="text" placeholder="first-name" required>
+    </div>
+    <div class="last-name">
+        <label for="last-name">Last Name*</label>
+        <input type="text" placeholder="last-name" required>
+    </div>
+    <div class="dob">
+        <label for="dob"> Date of birth*</label>
+        <input type="date" placeholder="MM/DD/YYYY" required>
+    </div>
+    <div class="country">
+        <label for="country">Country of residence</label>
+        <select name="#" id="#">
+            <option >Nepal</option>
+            <option >USA</option>
+            <option >United Kingdom</option>
+        </select>
+    </div>
+    <div class="checkbox">
+        <input type="checkbox" name="checkbox" id="#" required>
+        <label for="news">I want to receive emails and marketing updates from F1®. F1® will process your data according to our <a href="https://account.formula1.com/#/en/privacy-policy.mobile">Privacy Policy</a>.</label>
+    </div>
+    <hr>
+    <p>By clicking on register, I agree that I have read and agree to the <a href="https://account.formula1.com/#/en/terms-of-use.mobile"> Terms and Conditions</a></p>
+    <button type="submit" class="register">Register</button>
+
+</html>
