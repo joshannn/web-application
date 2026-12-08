@@ -1,0 +1,145 @@
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f2e8e8;
+  color: #333333;
+  margin: 0;
+  padding: 0;
+}
+
+
+.header {
+  background-color: #f4f2f2;
+  padding: 15px 30px;
+  border-bottom: 1px solid #d5b7b7;
+}
+
+.header img {
+  height: 30px;
+}
+
+
+.container {
+  width: 400px;
+  margin: 40px auto;
+  text-align: center;
+}
+
+
+.switch {
+  background-color: #e5e5e5;
+  display: inline-block;
+  padding: 5px;
+  border-radius: 20px;
+  margin-bottom: 25px;
+}
+
+.switch button {
+  border: none;
+  background-color: transparent;
+  padding: 8px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.switch .sign_in {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+
+.title {
+  font-size: 22px;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #666666;
+  margin-bottom: 25px;
+}
+
+
+.email,
+.password {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.email-label,
+.password-label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+
+.input-email,
+.input-password {
+  width: 100%;
+  height: 45px;
+  background-color: #eef4ff;
+  border: 1px solid #c7d7f2;
+  border-radius: 5px;
+  padding: 0 12px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+
+.box {
+  position: relative;
+}
+
+.box button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+
+.submit {
+  width: 100%;
+  height: 45px;
+  background-color: #e10600;
+  color: #ffffff;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+
+.forget {
+  display: block;
+  text-align: left;
+  color: #333333;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.divider {
+  height: 1px;
+  background-color: #dddddd;
+  margin-bottom: 20px;
+}
+
+.footer-text {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.footer-text a {
+  color: #e10600;
+}
