@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CV</title>
+  </head>
+  <body>
+    <!-- heading -->
+
+    <header>
+      <h1>Joshan Dhakal</h1>
+      <p>Computer Engineering student who loves building things.</p>
+      <nav>
+        <a href="#about">About me</a> | <a href="#education">Education</a> |
+        <a href="#intrests">Intrests</a> | <a href="#contact">Contats</a> |
+        <a href="https://github.com/joshannn">Github</a>
+      </nav>
+    </header>
+    <section id="about">
+      <h2>About Me</h2>
+      <img src="" alt="profile" class="avatar" />
+      <p>
+        I am a third-year computer engineering student. I enjoy solving problems
+        with code and I am learning web development this semester. In my free
+        time I like too sleep.
+      </p>
+      <p>
+        Visit <a href="https://f1.com">Link to my favourite place</a>my
+        favourite place to learn.
+      </p>
+
+      <!-- education table -->
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <table>
+        <tr>
+          <th>Level</th>
+          <th>Institution</th>
+          <th>Year</th>
+        </tr>
+        <tr>
+          <td>Bachleor(running)</td>
+          <td>ACEM</td>
+          <td>2082-</td>
+        </tr>
+        <tr>
+          <td>+2 Science</td>
+          <td>Ram Shah Secondary School</td>
+          <td>2078-2081</td>
+        </tr>
+        <tr>
+          <td>SEE</td>
+          <td>Ram Shah Secondary School</td>
+          <td>2079</td>
+        </tr>
+      </table>
+    </section>
+    <!-- intrests and goals -->
+    <section id="intrests">
+      <article class="intrests">
+        <h2>Interests and Goals</h2>
+        <!-- unordered list -->
+        <ul>
+          <li>Playing Games</li>
+          <li>Watching Movies</li>
+          <li>Watching Anime and reading Manga</li>
+          <li>Building Things</li>
+          <li>Listening to Music</li>
+        </ul>
+        <!-- ordered list -->
+        <h2>My Goals This semester</h2>
+        <ol>
+          <li>Learn Web development</li>
+          <li>Learn Python</li>
+          <li>Lear DBMS</li>
+        </ol>
+      </article>
+    </section>
+    <section id="contats">
+      <form action="#">
+        <label for="name">Full Name:</label>
+        <input type="text" name="name" id="name_box" />
+        <label for="email">Email:</label>
+        <input type="email" name="email" id="email" />
+        <label for="contats">Phone (10 digits):</label>
+        <input type="phone" name="phone" id="phone" />
+        <fieldset>
+          <legend>Gender</legend>
+          <input type="radio" id="male" name="Gender" value="male" />
+          <label for="male">Male</label>
+          <input type="radio" id="female" name="female" value="female" />
+          <label for="female">female</label>
+          <input type="radio" id="other" name="other" value="other" />
+          <label for="other">other</label>
+        </fieldset>
+        <label for="program">Program:</label>
+        <select id="program" name="program">
+          <option value="">-- Select --</option>
+          <option value="cs">Computer</option>
+          <option value="it">Technology</option>
+        </select>
+        <fieldset>
+          <legend>Interests</legend>
+          <input type="checkbox" id="web" name="interests" value="web" />
+          <label for="web">Web development</label>
+
+          <input type="checkbox" id="ai" name="interests" value="ai" />
+          <label for="ai">AI</label>
+
+          <input
+            type="checkbox"
+            id="networks"
+            name="interests"
+            value="networks"
+          />
+          <label for="networks">Networks</label>
+        </fieldset>
+        <label for="message">Message:</label><br />
+        <textarea id="message" name="message" rows="4" cols="50"></textarea>
+        <button type="submit">Send</button>
+      </form>
+    </section>
+    <footer>
+      <p>&copy; 2026 Joshan Dhakal | <a href="#top">Back to top</a></p>
+    </footer>
+  </body>
+</html>
