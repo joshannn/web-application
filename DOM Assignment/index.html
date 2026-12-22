@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Color Grid</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <button id="loginButton" type="button" aria-expanded="false" aria-controls="overlay">Login</button>
+  </header>
+  <main>
+    <h1>Color Grid</h1>
+    <p>Hover over a box to change its color.</p>
+    <div class="grid">
+      <div class="box" data-color="red">Red</div>
+      <div class="box" data-color="green">Green</div>
+      <div class="box" data-color="yellow">Yellow</div>
+      <div class="box" data-color="blue">Blue</div>
+    </div>
+  </main>
+  <div id="overlay" hidden>
+    <section class="login-box" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <h2 id="loginTitle">Login</h2>
+      <label for="email">Email</label>
+      <input id="email" type="email" autocomplete="username">
+      <label for="password">Password</label>
+      <input id="password" type="password" autocomplete="current-password">
+      <button id="closeButton" type="button">Close</button>
+    </section>
+  </div>
+</body>
+</html>
