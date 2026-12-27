@@ -1,5 +1,3 @@
-// One small wrapper for both kinds of Web Storage.
-// localStorage stays after the browser closes; sessionStorage is cleared when the tab closes.
 const createStore = (area) => ({
   get: (key, fallback = null) => {
     try {
@@ -19,5 +17,5 @@ const createStore = (area) => ({
   remove: (key) => window[area].removeItem(`gamchaya_${key}`)
 });
 
-const local = createStore('localStorage');     // cart, users and profiles, theme
-const session = createStore('sessionStorage'); // who is logged in, filter, sample preview
+const local = createStore('localStorage');
+const session = createStore('sessionStorage');

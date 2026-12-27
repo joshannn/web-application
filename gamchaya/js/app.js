@@ -1,19 +1,27 @@
 $(() => {
-  // ---------- helpers ----------
+  // helpers
   const money = (n) => `Rs. ${n.toLocaleString('en-IN')}`;
 
-  // Scraped text is untrusted, so escape it before putting it into HTML.
   const escapeHtml = (text = '') =>
-    String(text).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+    String(text).replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[c]);
 
-  // Accepts "Rs. 1,200" as well as 1200.
   const toPrice = (value) => Number(String(value).replace(/^[^\d]*/, '').replace(/,/g, '')) || 0;
-
   const safeImage = (url = '') => (/^(https?:\/\/|(?![a-z]+:))/i.test(url) ? url : '');
 
   const clean = (list) => list
     .filter(({ id, name }) => id && name)
-    .map((p) => ({ ...p, id: String(p.id), price: toPrice(p.price), image: safeImage(p.image) }));
+    .map((p) => ({
+      ...p,
+      id: String(p.id),
+      price: toPrice(p.price),
+      image: safeImage(p.image)
+    }));
 
   const realProducts = clean(PRODUCTS);
   const sampleProducts = clean(SAMPLE_PRODUCTS);
@@ -22,15 +30,16 @@ $(() => {
   const findProduct = (id) => [...realProducts, ...sampleProducts].find((p) => p.id === id);
 
   const thumb = ({ image, name }) =>
-    image ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(name)}" loading="lazy">`
-          : '<span class="no-image" aria-hidden="true"></span>';
+    image
+      ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(name)}" loading="lazy">`
+      : '<span class="no-image" aria-hidden="true"></span>';
 
   const openDialog = (selector) => {
     $('dialog[open]').each((_, d) => d.close());
     $(selector)[0].showModal();
   };
 
-  // ---------- products ----------
+  // products
   const skeletonCard = () => `
     <article class="card skeleton" aria-hidden="true">
       <div class="thumb"></div>
@@ -63,10 +72,13 @@ $(() => {
       $('#shopNote').html('Items are on the way. <button class="link" id="sampleBtn" type="button">Preview with sample items</button>');
       return;
     }
+
     $('#grid').html(shown.map(productCard).join(''));
-    const note = !shown.length ? `Nothing on the ${side} side yet. Choose All to see every item.`
-      : !realProducts.length ? 'Showing sample items. <button class="link" id="sampleBtn" type="button">Show placeholders</button>'
-      : '';
+    const note = !shown.length
+      ? `Nothing on the ${side} side yet. Choose All to see every item.`
+      : !realProducts.length
+        ? 'Showing sample items. <button class="link" id="sampleBtn" type="button">Show placeholders</button>'
+        : '';
     $('#shopNote').html(note);
   };
 
@@ -75,7 +87,7 @@ $(() => {
     renderProducts();
   };
 
-  // ---------- cart (localStorage) ----------
+  // cart
   const getCart = () => local.get('cart', []);
   const saveCart = (cart) => {
     local.set('cart', cart);
@@ -85,20 +97,27 @@ $(() => {
   const addToCart = (id) => {
     const product = findProduct(id);
     if (!product) return;
+
     const cart = getCart();
     const exists = cart.some((item) => item.id === id);
     const { name, price, image } = product;
-    saveCart(exists
-      ? cart.map((item) => (item.id === id ? { ...item, qty: item.qty + 1 } : item))
-      : [...cart, { id, name, price, image, qty: 1 }]);
+
+    saveCart(
+      exists
+        ? cart.map((item) => (item.id === id ? { ...item, qty: item.qty + 1 } : item))
+        : [...cart, { id, name, price, image, qty: 1 }]
+    );
+
     $('#cartCount').removeClass('bump');
     requestAnimationFrame(() => $('#cartCount').addClass('bump'));
   };
 
   const changeQty = (id, step) =>
-    saveCart(getCart()
-      .map((item) => (item.id === id ? { ...item, qty: item.qty + step } : item))
-      .filter((item) => item.qty > 0));
+    saveCart(
+      getCart()
+        .map((item) => (item.id === id ? { ...item, qty: item.qty + step } : item))
+        .filter((item) => item.qty > 0)
+    );
 
   const cartTotal = (cart) => cart.reduce((sum, { price, qty }) => sum + price * qty, 0);
 
@@ -107,27 +126,33 @@ $(() => {
     $('#cartCount').text(cart.reduce((n, { qty }) => n + qty, 0));
     $('#cartTotal').text(money(cartTotal(cart)));
     $('#checkoutBtn').prop('disabled', !cart.length);
-    $('#cartList').html(cart.length ? cart.map((item) => `
-      <li data-id="${escapeHtml(item.id)}">
-        <div class="thumb">${thumb(item)}</div>
-        <div>
-          <p>${escapeHtml(item.name)}</p>
-          <p class="price">${money(item.price * item.qty)}</p>
-          <div class="qty">
-            <button type="button" data-step="-1" aria-label="Remove one">&minus;</button>
-            <span>${item.qty}</span>
-            <button type="button" data-step="1" aria-label="Add one">+</button>
-          </div>
-        </div>
-      </li>`).join('') : '<li class="empty">Your cart is empty. Add something from the shelf.</li>');
+    $('#cartList').html(
+      cart.length
+        ? cart.map((item) => `
+          <li data-id="${escapeHtml(item.id)}">
+            <div class="thumb">${thumb(item)}</div>
+            <div>
+              <p>${escapeHtml(item.name)}</p>
+              <p class="price">${money(item.price * item.qty)}</p>
+              <div class="qty">
+                <button type="button" data-step="-1" aria-label="Remove one">&minus;</button>
+                <span>${item.qty}</span>
+                <button type="button" data-step="1" aria-label="Add one">+</button>
+              </div>
+            </div>
+          </li>`).join('')
+        : '<li class="empty">Your cart is empty. Add something from the shelf.</li>'
+    );
   };
 
-  // ---------- wallet: play money, saved with the account in localStorage ----------
+  // wallet
   const balance = () => currentUser()?.wallet ?? 0;
 
   const renderWallet = () => {
     const user = currentUser();
-    $('#walletBtn').text(user ? money(balance()) : 'Wallet').attr('aria-label', user ? `Wallet, ${money(balance())}` : 'Wallet');
+    $('#walletBtn')
+      .text(user ? money(balance()) : 'Wallet')
+      .attr('aria-label', user ? `Wallet, ${money(balance())}` : 'Wallet');
     $('#walletBalance').text(money(balance()));
     $('#cartWallet').text(user ? `Wallet balance: ${money(balance())}` : '');
   };
@@ -139,7 +164,7 @@ $(() => {
     openDialog('#wallet');
   };
 
-  // ---------- accounts: users in localStorage, login in sessionStorage ----------
+  // account
   let signingUp = false;
   const getUsers = () => local.get('users', {});
   const currentEmail = () => session.get('user');
@@ -149,9 +174,8 @@ $(() => {
     local.set('users', { ...users, [email]: { ...users[email], ...changes } });
   };
 
-  // Stores a hash instead of the password itself. Real sites must do this on a server.
   const hash = async (text) => {
-    if (!window.crypto?.subtle) return btoa(encodeURIComponent(text)); // plain http on a LAN
+    if (!window.crypto?.subtle) return btoa(encodeURIComponent(text));
     const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
     return [...new Uint8Array(bytes)].map((b) => b.toString(16).padStart(2, '0')).join('');
   };
@@ -169,11 +193,17 @@ $(() => {
     if (!user) return;
 
     const form = $('#profileForm')[0];
-    ['name', 'phone', 'address'].forEach((field) => { form.elements[field].value = user[field] || ''; });
+    ['name', 'phone', 'address'].forEach((field) => {
+      form.elements[field].value = user[field] || '';
+    });
     $('#profileEmail').text(currentEmail());
-    $('#orderList').html((user.orders || []).map(({ date, total, items }) =>
-      `<li><span>${escapeHtml(date)}, ${items} item(s)</span> <span>${money(total)}</span></li>`
-    ).join('') || '<li>No orders yet.</li>');
+    $('#orderList').html(
+      (user.orders || [])
+        .map(({ date, total, items }) =>
+          `<li><span>${escapeHtml(date)}, ${items} item(s)</span> <span>${money(total)}</span></li>`
+        )
+        .join('') || '<li>No orders yet.</li>'
+    );
   };
 
   const openAccount = (message = '') => {
@@ -234,11 +264,13 @@ $(() => {
   $('#checkoutBtn').on('click', () => {
     const user = currentUser();
     if (!user) return openAccount('Log in to place your order. Your cart is saved.');
+
     const cart = getCart();
     const short = cartTotal(cart) - balance();
     if (short > 0) {
       return $('#cartMsg').html(`You need ${money(short)} more. <button class="link" type="button" id="topUpBtn">Add money</button>`);
     }
+
     const order = {
       date: new Date().toLocaleDateString('en-GB'),
       total: cartTotal(cart),
@@ -250,7 +282,7 @@ $(() => {
     $('#cartMsg').text(`Demo order placed. ${money(order.total)} paid from your wallet.`);
   });
 
-  // ---------- events ----------
+  // events
   $('#walletBtn, #menuWallet').on('click', openWallet);
   $('#cartMsg').on('click', '#topUpBtn', openWallet);
   $('.load button').on('click', (e) => {
@@ -266,7 +298,6 @@ $(() => {
   });
   $('#accountBtn, #menuAccount').on('click', () => openAccount());
 
-  // Close on the X button or on a click outside the panel.
   $('dialog')
     .on('click', (e) => {
       const { left, right, top, bottom } = e.currentTarget.getBoundingClientRect();
@@ -278,7 +309,6 @@ $(() => {
   $('.menu-links a').on('click', () => $('#menu')[0].close());
   $('[data-side]').on('click', (e) => setSide($(e.currentTarget).data('side')));
 
-  // Delegated events: these elements are created later by jQuery.
   $('#shopNote').on('click', '#sampleBtn', () => {
     session.set('samples', !session.get('samples', false));
     renderProducts();
@@ -307,7 +337,7 @@ $(() => {
     changeQty(button.closest('li').attr('data-id'), Number(button.attr('data-step')));
   });
 
-  // The slider and the intro drive the same value: --split positions the shadow's clip-path.
+  // shade slider & theme
   const setShade = (value) => {
     $('#hero')[0].style.setProperty('--split', `${value}%`);
     $('#hero')[0].style.setProperty('--level', value / 100);
@@ -326,7 +356,6 @@ $(() => {
     applyTheme(next);
   });
 
-  // Keep two open tabs in step.
   $(window).on('storage', () => {
     renderCart();
     renderWallet();

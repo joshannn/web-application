@@ -6,13 +6,12 @@
   <title>GhamChayaa | Shop in sun and shade</title>
   <link rel="stylesheet" href="css/style.css">
   <script>
-    // Hides the hero for a moment so the finished page does not flash before the intro starts.
     try {
       if (!sessionStorage.getItem('gamchaya_introSeen') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('intro-pending');
         setTimeout(() => document.documentElement.classList.remove('intro-pending'), 1500);
       }
-    } catch (error) { /* storage blocked: show the page as it is */ }
+    } catch (error) {}
   </script>
 </head>
 <body>
@@ -58,12 +57,12 @@
       <div class="shade penumbra p1" aria-hidden="true"></div>
       <div class="shade core" aria-hidden="true">
         <div class="hero-copy">
-        <p class="nepali reveal" lang="ne">घामछाया</p>
-        <p class="title reveal">GhamChayaa</p>
-        <div class="reveal">
-          <p class="lead">Things for bright afternoons and cool corners.</p>
-          <span class="btn">Shop now</span>
-        </div>
+          <p class="nepali reveal" lang="ne">घामछाया</p>
+          <p class="title reveal">GhamChayaa</p>
+          <div class="reveal">
+            <p class="lead">Things for bright afternoons and cool corners.</p>
+            <span class="btn">Shop now</span>
+          </div>
         </div>
       </div>
       <div class="sun-x" aria-hidden="true"><div class="sun-y"><div class="sun"><span class="halo"></span><span class="disc"></span></div></div></div>
@@ -110,7 +109,6 @@
     <p>A shopping simulation made for a college assignment. No real orders or payments.</p>
   </footer>
 
-  <!-- Cart drawer -->
   <dialog class="drawer drawer-right" id="cart" aria-labelledby="cartTitle">
     <button class="close" type="button" data-close aria-label="Close cart">&times;</button>
     <h2 id="cartTitle">Your cart</h2>
@@ -123,7 +121,6 @@
     </div>
   </dialog>
 
-  <!-- Product quick view -->
   <dialog class="modal" id="quickView" aria-labelledby="qvName">
     <button class="close" type="button" data-close aria-label="Close">&times;</button>
     <div class="qv">
@@ -138,7 +135,6 @@
     </div>
   </dialog>
 
-  <!-- Demo wallet -->
   <dialog class="modal modal-small" id="wallet" aria-labelledby="walletTitle">
     <button class="close" type="button" data-close aria-label="Close">&times;</button>
     <h2 id="walletTitle">Your wallet</h2>
@@ -152,7 +148,6 @@
     <p class="msg" id="walletMsg" role="status"></p>
   </dialog>
 
-  <!-- Log in / sign up / profile -->
   <dialog class="modal modal-small" id="account" aria-labelledby="accountTitle">
     <button class="close" type="button" data-close aria-label="Close">&times;</button>
     <h2 id="accountTitle">Log in</h2>
