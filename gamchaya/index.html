@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gamchaya | Shop in sun and shade</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Hides the hero for a moment so the finished page does not flash before the intro starts.
+    try {
+      if (!sessionStorage.getItem('gamchaya_introSeen') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('intro-pending');
+        setTimeout(() => document.documentElement.classList.remove('intro-pending'), 1500);
+      }
+    } catch (error) { /* storage blocked: show the page as it is */ }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-haspopup="dialog">
+      <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <a class="brand" href="#top"><span class="logo" aria-hidden="true"></span>Gamchaya</a>
+    <nav class="top-actions" aria-label="Account and cart">
+      <button class="text-btn" id="themeBtn" type="button">Shade mode</button>
+      <button class="text-btn" id="walletBtn" type="button">Wallet</button>
+      <button class="text-btn" id="accountBtn" type="button">Log in</button>
+      <button class="text-btn" id="cartBtn" type="button">Cart <b class="count" id="cartCount">0</b></button>
+    </nav>
+  </header>
+
+  <dialog class="drawer drawer-left" id="menu" aria-label="Menu">
+    <button class="close" type="button" data-close aria-label="Close menu">&times;</button>
+    <nav class="menu-links">
+      <a href="#top">Home</a>
+      <a href="#shop" data-side="all">All items</a>
+      <a href="#shop" data-side="sun">Sun side</a>
+      <a href="#shop" data-side="shade">Shade side</a>
+      <button type="button" id="menuAccount">My profile</button>
+      <button type="button" id="menuCart">My cart</button>
+      <button type="button" id="menuWallet">My wallet</button>
+      <button type="button" id="menuTheme">Switch sun and shade</button>
+      <button type="button" id="replayBtn">Replay sunrise</button>
+    </nav>
+  </dialog>
+
+  <main id="top">
+    <section class="hero" id="hero" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <p class="nepali reveal" lang="ne">घामछाया</p>
+        <h1 class="title reveal" id="heroTitle">Gamchaya</h1>
+        <div class="reveal">
+          <p class="lead">Things for bright afternoons and cool corners.</p>
+          <a class="btn" href="#shop">Shop now</a>
+        </div>
+      </div>
+      <div class="shade penumbra p2" aria-hidden="true"></div>
+      <div class="shade penumbra p1" aria-hidden="true"></div>
+      <div class="shade core" aria-hidden="true">
+        <div class="hero-copy">
+        <p class="nepali reveal" lang="ne">घामछाया</p>
+        <p class="title reveal">Gamchaya</p>
+        <div class="reveal">
+          <p class="lead">Things for bright afternoons and cool corners.</p>
+          <span class="btn">Shop now</span>
+        </div>
+        </div>
+      </div>
+      <div class="sun-x" aria-hidden="true"><div class="sun-y"><div class="sun"><span class="halo"></span><span class="disc"></span></div></div></div>
+      <div class="grain" aria-hidden="true"></div>
+      <div class="horizon" aria-hidden="true"></div>
+      <button type="button" class="start" id="startBtn" hidden>Start the sunrise</button>
+      <button type="button" class="skip" id="skipBtn" hidden>Click to skip</button>
+      <label class="sun-slider">
+        <span class="slider-label">Move the shade</span>
+        <span class="slider-box">
+          <span class="track"><span class="fill"></span></span>
+          <input type="range" id="shadeRange" min="0" max="100" value="67">
+        </span>
+      </label>
+    </section>
+
+    <section class="shop" id="shop" aria-labelledby="shopTitle">
+      <div class="shop-head">
+        <h2 id="shopTitle">The shelf</h2>
+        <div class="filters" role="group" aria-label="Filter items">
+          <button type="button" data-side="all" aria-pressed="true">All</button>
+          <button type="button" data-side="sun" aria-pressed="false">Sun</button>
+          <button type="button" data-side="shade" aria-pressed="false">Shade</button>
+        </div>
+      </div>
+      <p class="shop-note" id="shopNote"></p>
+      <div class="grid" id="grid" aria-live="polite"></div>
+    </section>
+
+    <section class="sides" aria-label="Shop by side">
+      <a class="side side-sun" href="#shop" data-side="sun">
+        <h2>Sun side</h2>
+        <p>For walking out into the light.</p>
+      </a>
+      <a class="side side-shade" href="#shop" data-side="shade">
+        <h2>Shade side</h2>
+        <p>For slow hours indoors.</p>
+      </a>
+    </section>
+  </main>
+
+  <footer>
+    <p class="brand">Gamchaya</p>
+    <p>A shopping simulation made for a college assignment. No real orders or payments.</p>
+  </footer>
+
+  <!-- Cart drawer -->
+  <dialog class="drawer drawer-right" id="cart" aria-labelledby="cartTitle">
+    <button class="close" type="button" data-close aria-label="Close cart">&times;</button>
+    <h2 id="cartTitle">Your cart</h2>
+    <ul class="cart-list" id="cartList"></ul>
+    <div class="cart-foot">
+      <p class="total"><span>Total</span> <strong id="cartTotal">Rs. 0</strong></p>
+      <p class="wallet-line" id="cartWallet"></p>
+      <p class="msg" id="cartMsg" role="status"></p>
+      <button class="btn wide" id="checkoutBtn" type="button">Place order</button>
+    </div>
+  </dialog>
+
+  <!-- Product quick view -->
+  <dialog class="modal" id="quickView" aria-labelledby="qvName">
+    <button class="close" type="button" data-close aria-label="Close">&times;</button>
+    <div class="qv">
+      <div class="thumb" id="qvThumb"></div>
+      <div>
+        <h2 id="qvName"></h2>
+        <p class="price" id="qvPrice"></p>
+        <p id="qvDesc"></p>
+        <button class="btn" id="qvAdd" type="button">Add to cart</button>
+        <p class="msg" id="qvMsg" role="status"></p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Demo wallet -->
+  <dialog class="modal modal-small" id="wallet" aria-labelledby="walletTitle">
+    <button class="close" type="button" data-close aria-label="Close">&times;</button>
+    <h2 id="walletTitle">Your wallet</h2>
+    <p class="balance" id="walletBalance">Rs. 0</p>
+    <p class="hint">Play money for this demo. Nothing is charged.</p>
+    <div class="load" role="group" aria-label="Add money">
+      <button class="btn" type="button" data-amount="500">Add Rs. 500</button>
+      <button class="btn" type="button" data-amount="1000">Add Rs. 1,000</button>
+      <button class="btn" type="button" data-amount="5000">Add Rs. 5,000</button>
+    </div>
+    <p class="msg" id="walletMsg" role="status"></p>
+  </dialog>
+
+  <!-- Log in / sign up / profile -->
+  <dialog class="modal modal-small" id="account" aria-labelledby="accountTitle">
+    <button class="close" type="button" data-close aria-label="Close">&times;</button>
+    <h2 id="accountTitle">Log in</h2>
+
+    <form id="authForm" novalidate>
+      <label class="signup-only">Name <input name="name" autocomplete="name"></label>
+      <label>Email <input name="email" type="email" autocomplete="email"></label>
+      <label>Password <input name="password" type="password" autocomplete="off"></label>
+      <p class="hint">Demo only. Use a made-up password.</p>
+      <button class="btn wide" type="submit" id="authSubmit">Log in</button>
+      <button class="link" type="button" id="authSwitch">New here? Create an account</button>
+    </form>
+
+    <form id="profileForm" hidden>
+      <p id="profileEmail"></p>
+      <label>Name <input name="name" required></label>
+      <label>Phone <input name="phone" type="tel"></label>
+      <label>Delivery address <input name="address"></label>
+      <button class="btn wide" type="submit">Save profile</button>
+      <h3>Past orders</h3>
+      <ul id="orderList"></ul>
+      <button class="link" type="button" id="logoutBtn">Log out</button>
+    </form>
+    <p class="msg" id="accountMsg" role="status"></p>
+  </dialog>
+
+  <audio id="sunriseSound" src="audio/sunrise.mp3" preload="auto"></audio>
+
+  <script src="vendor/jquery.min.js"></script>
+  <script src="js/products.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/intro.js"></script>
+</body>
+</html>
