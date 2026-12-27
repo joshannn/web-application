@@ -1,4 +1,4 @@
-# Gamchaya
+# GhamChayaa
 
 A static web-shopping simulation: HTML, CSS, jQuery and ES6. No server or build step.
 
